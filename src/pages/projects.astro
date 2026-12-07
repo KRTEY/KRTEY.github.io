@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { localPath } from '../data/site';
+---
+<BaseLayout title="Projects">
+  <PageIntro title="Projects" description="과학 계산과 교육 콘텐츠를 웹으로 옮기는 프로젝트입니다." />
+  <ul class="card-grid">
+    <li class="card">
+      <h2><a href="https://github.com/KRTEY/KRTEY.github.io">개인 웹사이트 ↗</a></h2>
+      <p>연구 기록, Markdown 글, 독립형 HTML 앱을 함께 운영하는 정적 사이트입니다.</p>
+    </li>
+    <li class="card">
+      <h2><a href={localPath('lab-apps/diffusion/index.html')}>1차원 확산 실험 ↗</a></h2>
+      <p>브라우저에서 확산 모델의 변수와 결과를 연결하는 과학 교육 데모입니다.</p>
+    </li>
+  </ul>
+</BaseLayout>

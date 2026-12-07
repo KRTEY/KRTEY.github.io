@@ -1,22 +1,11 @@
-# Bundler cache
-.bundle
-vendor
-Gemfile.lock
-
-# Jekyll build files
-.jekyll-cache
-.jekyll-metadata
-_site
-
-# System files
-.sass-cache
-.DS_store
-.ruby-version
-.tweet-cache
-assets/libs/
 node_modules/
-.venv
-
-# IDE configuration files
-.vscode/
-.idea
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+.DS_Store
+npm-debug.log*

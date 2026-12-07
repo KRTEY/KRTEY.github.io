@@ -1,0 +1,19 @@
+---
+import { localPath, navigation, site } from '../data/site';
+const current = Astro.url.pathname;
+---
+<header class="site-header">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="shell header-inner">
+    <a class="wordmark" href={localPath()} lang="en">{site.name}</a>
+    <nav aria-label="주 메뉴">
+      <ul class="nav-list" lang="en">
+        {navigation.map(({ label, path }) => {
+          const href = localPath(path);
+          const active = current === href || (path !== '' && current.startsWith(href));
+          return <li><a href={href} aria-current={active ? (current === href ? 'page' : 'location') : undefined}>{label}</a></li>;
+        })}
+      </ul>
+    </nav>
+  </div>
+</header>

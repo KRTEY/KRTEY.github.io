@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { localPath } from '../../data/site';
+
+const posts = (await getCollection('blog')).sort((a, b) =>
+  b.data.published.localeCompare(a.data.published),
+);
+---
+<BaseLayout title="Blog" description="분자 시뮬레이션, 데이터 분석, 개발을 공부하며 남기는 노트입니다.">
+  <PageIntro title="Blog" description="분자 시뮬레이션, 데이터 분석, 개발을 공부하며 남기는 노트입니다." />
+  <ul class="entry-list">
+    {posts.map(({ id, data }) => (
+      <li>
+        <time datetime={data.published}>{data.published}</time>
+        <h2><a href={localPath(`blog/${id}/`)}>{data.title}</a></h2>
+        <p>{data.description}</p>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

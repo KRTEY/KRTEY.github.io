@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { labApps } from '../data/lab';
+import { localPath, site } from '../data/site';
+
+const latestPost = (await getCollection('blog')).sort((a, b) =>
+  b.data.published.localeCompare(a.data.published),
+)[0];
+const featuredApp = labApps[0];
+---
+<BaseLayout>
+  <section class="hero">
+    <div>
+      <p class="topic" lang="en">Molecular simulation · Materials science</p>
+      <h1 lang="en">{site.name}</h1>
+      <p class="lede">{site.description}</p>
+      <div class="hero-links">
+        <a class="button-link" href={localPath('research/')}>연구 살펴보기 <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href={localPath('about/')}>프로필 · CV <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src={localPath('diffusion-profile.png')} alt="초기에는 좁고 높았던 확산 분포가 시간이 지나면서 낮고 넓게 퍼지는 모습" width="800" height="520" />
+      <figcaption>시간에 따른 1차원 확산 분포</figcaption>
+    </figure>
+  </section>
+  <section class="content-section home-content" aria-labelledby="explore">
+    <h2 id="explore">둘러보기</h2>
+    <ul class="card-grid">
+      {latestPost && (
+        <li class="card">
+          <p class="topic" lang="en">Blog</p>
+          <h3><a href={localPath(`blog/${latestPost.id}/`)}>{latestPost.data.title} <span aria-hidden="true">↗</span></a></h3>
+          <p>{latestPost.data.description}</p>
+        </li>
+      )}
+      {featuredApp && (
+        <li class="card">
+          <p class="topic" lang="en">Lab</p>
+          <h3><a href={localPath(`lab-apps/${featuredApp.slug}/index.html`)}>{featuredApp.title} <span aria-hidden="true">↗</span></a></h3>
+          <p>{featuredApp.description}</p>
+        </li>
+      )}
+    </ul>
+  </section>
+</BaseLayout>

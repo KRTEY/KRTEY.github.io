@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title="About">
+  <PageIntro title="About" description="분자 수준의 계산을 통해 재료의 거동을 이해하는 데 관심이 있습니다." />
+  <section class="content-section">
+    <h2 lang="en">CV</h2>
+    <dl class="details-list">
+      <div><dt>학술 배경</dt><dd>서울대학교 화학생물공학부 · Imperial College London 방문연구</dd></div>
+      <div><dt>연구 방법</dt><dd>고전 분자동역학, 밀도범함수 이론, 머신러닝 포스필드</dd></div>
+      <div><dt>코드와 프로젝트</dt><dd><a href={site.github}>GitHub 프로필 ↗</a></dd></div>
+    </dl>
+  </section>
+</BaseLayout>
