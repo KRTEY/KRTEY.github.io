@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { categories, labApps } from '../../data/lab';
+import { localPath } from '../../data/site';
+
+const groups = Object.entries(categories).flatMap(([category, label]) => {
+  const apps = labApps.filter((app) => app.category === category);
+  return apps.length ? [{ label, apps }] : [];
+});
+---
+<BaseLayout title="Lab" description="브라우저에서 직접 변수를 바꾸며 개념을 탐색하는 작은 실험실입니다.">
+  <PageIntro title="Lab" description="브라우저에서 직접 변수를 바꾸며 개념을 탐색하는 작은 실험실입니다." />
+  {groups.map(({ label, apps }) => (
+    <section class="content-section">
+      <h2 lang="en">{label}</h2>
+      <ul class="card-grid">
+        {apps.map((app) => (
+          <li class="card">
+            <h3><a href={localPath(`lab-apps/${app.slug}/index.html`)}>{app.title} <span aria-hidden="true">↗</span></a></h3>
+            <p>{app.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>

@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localPath } from '../data/site';
+---
+<BaseLayout title="페이지를 찾을 수 없습니다">
+  <div class="page-intro">
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p><a href={localPath()}>홈으로 돌아가기 →</a></p>
+  </div>
+</BaseLayout>
