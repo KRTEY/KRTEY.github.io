@@ -16,14 +16,11 @@ jobs:
     timeout-minutes: 10
     env:
       ASTRO_TELEMETRY_DISABLED: 1
-    defaults:
-      run:
-        working-directory: astro
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version-file: astro/.nvmrc
+          node-version-file: .nvmrc
       - name: Install dependencies
         run: |
           if [ -f package-lock.json ]; then
@@ -34,16 +31,16 @@ jobs:
       - run: npm run check
       - run: npm run build
       - name: Configure GitHub Pages
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ASTRO_PAGES_ENABLED == 'true'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ASTRO_PAGES_ENABLED == 'true'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: astro/dist
+          path: dist
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ASTRO_PAGES_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
